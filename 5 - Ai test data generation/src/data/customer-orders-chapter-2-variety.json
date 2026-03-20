@@ -1,0 +1,480 @@
+[
+  {
+    "orderId": "ORD001",
+    "customerName": "Alice Johnson",
+    "status": "Pending",
+    "totalAmount": 0,
+    "email": "alice.johnson@outlook.com",
+    "phoneNumber": "+1-212-555-0101",
+    "items": [
+      {
+        "name": "Notebook",
+        "quantity": 2,
+        "price": 25.00
+      }
+    ]
+  },
+  {
+    "orderId": "ORD002",
+    "customerName": "Bob Smith",
+    "status": "Returned",
+    "totalAmount": 9999999.99,
+    "email": "bob.smith@gmail.com",
+    "phoneNumber": "+1-646-555-0102",
+    "items": [
+      {
+        "name": "Gaming Laptop",
+        "quantity": 1,
+        "price": 9999999.99
+      }
+    ]
+  },
+  {
+    "orderId": "ORD003",
+    "customerName": "Charlie Brown",
+    "status": "On Hold",
+    "totalAmount": -50.00,
+    "email": "charlie.brown@yahoo.com",
+    "phoneNumber": "+1-718-555-0103",
+    "items": [
+      {
+        "name": "Gift Card",
+        "quantity": 1,
+        "price": -50.00
+      }
+    ]
+  },
+  {
+    "orderId": "ORD004",
+    "customerName": "Diana Prince",
+    "status": "Payment Error",
+    "totalAmount": 150.00,
+    "email": "diana.prince@amazon.com",
+    "phoneNumber": "+1-917-555-0104",
+    "items": [
+      {
+        "name": "Wireless Mouse",
+        "quantity": 3,
+        "price": 50.00
+      }
+    ]
+  },
+  {
+    "orderId": "ORD005",
+    "customerName": "Edward Norton",
+    "status": "Delayed",
+    "totalAmount": 75.25,
+    "email": "edward.norton@protonmail.com",
+    "phoneNumber": "+1-347-555-0105",
+    "items": [
+      {
+        "name": "Bluetooth Speaker",
+        "quantity": 1,
+        "price": 75.25
+      }
+    ]
+  },
+  {
+    "orderId": "ORD006",
+    "customerName": "Fiona Green",
+    "status": "Shipped",
+    "totalAmount": 200.00,
+    "email": "fiona.green@icloud.com",
+    "phoneNumber": "+1-646-555-0106",
+    "items": [
+      {
+        "name": "Standing Desk",
+        "quantity": 1,
+        "price": 200.00
+      }
+    ]
+  },
+  {
+    "orderId": "ORD007",
+    "customerName": "George Lucas",
+    "status": "Cancelled",
+    "totalAmount": 22.50,
+    "email": "george.lucas@lucasfilm.com",
+    "phoneNumber": "+1-310-555-0107",
+    "items": [
+      {
+        "name": "USB Flash Drive",
+        "quantity": 3,
+        "price": 7.50
+      }
+    ]
+  },
+  {
+    "orderId": "ORD008",
+    "customerName": "Hannah Montana",
+    "status": "Returned",
+    "totalAmount": 399.99,
+    "email": "hannah.montana@musicmail.com",
+    "phoneNumber": "+1-615-555-0108",
+    "items": [
+      {
+        "name": "Wireless Headphones",
+        "quantity": 1,
+        "price": 199.99
+      },
+      {
+        "name": "Smart Watch",
+        "quantity": 1,
+        "price": 200.00
+      }
+    ]
+  },
+  {
+    "orderId": "ORD009",
+    "customerName": "Ian Fleming",
+    "status": "Pending",
+    "totalAmount": 78.25,
+    "email": "ian.fleming@spyworld.com",
+    "phoneNumber": "+44-20-7946-0109",
+    "items": [
+      {
+        "name": "Book Set",
+        "quantity": 1,
+        "price": 50.00
+      },
+      {
+        "name": "Reading Light",
+        "quantity": 1,
+        "price": 28.25
+      }
+    ]
+  },
+  {
+    "orderId": "ORD010",
+    "customerName": "Julia Roberts",
+    "status": "On Hold",
+    "totalAmount": 120.00,
+    "email": "julia.roberts@hollywood.com",
+    "phoneNumber": "+1-310-555-0110",
+    "items": [
+      {
+        "name": "Coffee Maker",
+        "quantity": 1,
+        "price": 120.00
+      }
+    ]
+  },
+  {
+    "orderId": "ORD011",
+    "customerName": "Kevin Hart",
+    "status": "Payment Error",
+    "totalAmount": 55.99,
+    "email": "kevin.hart@comedy.com",
+    "phoneNumber": "+1-323-555-0111",
+    "items": [
+      {
+        "name": "Board Game",
+        "quantity": 2,
+        "price": 27.99
+      }
+    ]
+  },
+  {
+    "orderId": "ORD012",
+    "customerName": "Laura Palmer",
+    "status": "Delayed",
+    "totalAmount": 200.50,
+    "email": "laura.palmer@twinpeaks.com",
+    "phoneNumber": "+1-509-555-0112",
+    "items": [
+      {
+        "name": "Blender",
+        "quantity": 1,
+        "price": 100.50
+      },
+      {
+        "name": "Cookbook",
+        "quantity": 2,
+        "price": 50.00
+      }
+    ]
+  },
+  {
+    "orderId": "ORD013",
+    "customerName": "Michael Jordan",
+    "status": "Returned",
+    "totalAmount": 89.99,
+    "email": "mjordan23@nba.com",
+    "phoneNumber": "+1-312-555-0113",
+    "items": [
+      {
+        "name": "Basketball",
+        "quantity": 1,
+        "price": 29.99
+      },
+      {
+        "name": "Sneakers",
+        "quantity": 1,
+        "price": 60.00
+      }
+    ]
+  },
+  {
+    "orderId": "ORD014",
+    "customerName": "Nancy Drew",
+    "status": "On Hold",
+    "totalAmount": 34.75,
+    "email": "nancy.drew@mysterymail.com",
+    "phoneNumber": "+1-207-555-0114",
+    "items": [
+      {
+        "name": "Mystery Novel",
+        "quantity": 1,
+        "price": 14.75
+      },
+      {
+        "name": "Magnifying Glass",
+        "quantity": 2,
+        "price": 10.00
+      }
+    ]
+  },
+  {
+    "orderId": "ORD015",
+    "customerName": "Oliver Twist",
+    "status": "Delayed",
+    "totalAmount": 15.00,
+    "email": "oliver.twist@literature.com",
+    "phoneNumber": "+44-20-7946-0115",
+    "items": [
+      {
+        "name": "Classic Novel",
+        "quantity": 1,
+        "price": 15.00
+      }
+    ]
+  },
+  // ...existing code...
+  {
+    "orderId": "ORD016",
+    "customerName": "Patricia Neal",
+    "status": "Shipped",
+    "totalAmount": 0,
+    "email": "patricia.neal@broadway.com",
+    "phoneNumber": "+1-212-555-0116",
+    "items": [
+      {
+        "name": "Desk Organizer",
+        "quantity": 1,
+        "price": 0
+      }
+    ]
+  },
+  {
+    "orderId": "ORD017",
+    "customerName": "Quentin Blake",
+    "status": "Returned",
+    "totalAmount": -10.00,
+    "email": "quentin.blake@artmail.com",
+    "phoneNumber": "+44-20-7946-0117",
+    "items": [
+      {
+        "name": "Art Supplies",
+        "quantity": 1,
+        "price": -10.00
+      }
+    ]
+  },
+  {
+    "orderId": "ORD018",
+    "customerName": "Rachel Green",
+    "status": "Payment Error",
+    "totalAmount": 500.00,
+    "email": "rachel.green@friendsmail.com",
+    "phoneNumber": "+1-212-555-0118",
+    "items": [
+      {
+        "name": "Sofa",
+        "quantity": 1,
+        "price": 500.00
+      }
+    ]
+  },
+  {
+    "orderId": "ORD019",
+    "customerName": "Sam Wilson",
+    "status": "On Hold",
+    "totalAmount": 120.00,
+    "email": "sam.wilson@avengers.com",
+    "phoneNumber": "+1-504-555-0119",
+    "items": [
+      {
+        "name": "Running Shoes",
+        "quantity": 2,
+        "price": 60.00
+      }
+    ]
+  },
+  {
+    "orderId": "ORD020",
+    "customerName": "Tina Fey",
+    "status": "Pending",
+    "totalAmount": 250.00,
+    "email": "tina.fey@snl.com",
+    "phoneNumber": "+1-212-555-0120",
+    "items": [
+      {
+        "name": "Laptop Stand",
+        "quantity": 1,
+        "price": 50.00
+      },
+      {
+        "name": "Monitor",
+        "quantity": 1,
+        "price": 200.00
+      }
+    ]
+  },
+  // Invalid entries for negative testing
+  {
+    "orderId": "ORD021",
+    "customerName": "Uma Thurman",
+    "status": "Shipped",
+    "totalAmount": "not a number",
+    "email": "uma.thurman@hollywood.com",
+    "phoneNumber": "+1-310-555-0121",
+    "items": [
+      {
+        "name": "Book",
+        "quantity": 1,
+        "price": 20.00
+      }
+    ]
+  },
+  {
+    "orderId": "ORD022",
+    "customerName": "Victor Hugo",
+    "status": "Returned",
+    "email": "victor.hugo@paris.fr",
+    "phoneNumber": "+33-1-555-0122",
+    "items": [
+      {
+        "name": "Classic Book",
+        "quantity": 1,
+        "price": 30.00
+      }
+    ]
+  },
+  {
+    "orderId": "ORD023",
+    "customerName": "Wendy Darling",
+    "status": "Delayed",
+    "totalAmount": 80.00,
+    "email": "wendy.darling@neverland.com",
+    "items": [
+      {
+        "name": "Night Light",
+        "quantity": 1,
+        "price": 20.00
+      }
+    ]
+  },
+  {
+    "orderId": "ORD024",
+    "customerName": "Xander Cage",
+    "status": "Payment Error",
+    "totalAmount": 60.00,
+    "email": "xander.cage@extrememail.com",
+    "phoneNumber": "+1-213-555-0124"
+    // missing items
+  },
+  {
+    "orderId": "ORD025",
+    "customerName": "Yara Shahidi",
+    "status": "On Hold",
+    "totalAmount": 90.00,
+    "email": "yara.shahidi@tvmail.com",
+    "phoneNumber": "+1-323-555-0125",
+    "items": "should be array"
+  },
+  {
+    "orderId": "ORD026",
+    "customerName": "Zane Malik",
+    "status": "Pending",
+    "totalAmount": 110.00,
+    "email": "zane.malik@musicmail.com",
+    "phoneNumber": "+44-20-7946-0126",
+    "items": [
+      {
+        "name": "Wireless Charger",
+        "quantity": 1,
+        "price": 30.00
+      },
+      {
+        "name": "Phone Case",
+        "quantity": 2,
+        "price": 40.00
+      }
+    ]
+  },
+  {
+    "orderId": "ORD027",
+    "customerName": "Aaron Paul",
+    "status": "Returned",
+    "totalAmount": 0,
+    "email": "aaron.paul@breakingmail.com",
+    "phoneNumber": "+1-505-555-0127",
+    "items": [
+      {
+        "name": "Gift Card",
+        "quantity": 0,
+        "price": 0
+      }
+    ]
+  },
+  {
+    "orderId": "ORD028",
+    "customerName": "Beth Harmon",
+    "status": "Delayed",
+    "totalAmount": 300.00,
+    "email": "beth.harmon@chessmail.com",
+    "phoneNumber": "+1-216-555-0128",
+    "items": [
+      {
+        "name": "Chess Set",
+        "quantity": 1,
+        "price": 100.00
+      },
+      {
+        "name": "Chess Clock",
+        "quantity": 2,
+        "price": 100.00
+      }
+    ]
+  },
+  {
+    "orderId": "ORD029",
+    "customerName": "Cathy Freeman",
+    "status": "Payment Error",
+    "totalAmount": -200.00,
+    "email": "cathy.freeman@olympics.com",
+    "phoneNumber": "+61-7-555-0129",
+    "items": [
+      {
+        "name": "Running Shoes",
+        "quantity": 1,
+        "price": -200.00
+      }
+    ]
+  },
+  {
+    "orderId": "ORD030",
+    "customerName": "David Tennant",
+    "status": "Shipped",
+    "totalAmount": 500.00,
+    "email": "david.tennant@timelord.com",
+    "phoneNumber": "+44-131-555-0130",
+    "items": [
+      {
+        "name": "Suitcase",
+        "quantity": 2,
+        "price": 250.00
+      }
+    ]
+  }
+]

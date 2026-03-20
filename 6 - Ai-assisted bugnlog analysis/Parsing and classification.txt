@@ -1,0 +1,115 @@
+###### *Parsing and Classification*
+
+*EXERCISE 1*
+
+Failures Found (5 total)
+
+1\. SQL Exceptions
+
+CheckoutTest – java.sql.SQLException: Connection refused
+
+DatabaseTest – java.sql.SQLException: Deadlock detected in transaction
+
+2\. Assertion Failures
+
+PaymentTest – Expected paid but got pending
+
+PaymentRetryTest – Expected retry count 3 but got 0
+
+3\. Null Pointer Exception 
+
+OrderHistoryTest – NullPointerException in OrderService.getHistory
+
+
+
+!Priority for Investigation
+
+1. SQL Errors (highest priority)
+
+Likely systemic or environmental issues; could affect multiple tests.
+
+Tests: CheckoutTest, DatabaseTest
+
+2\. NullPointerException
+
+Typically indicates a code defect or missing test setup.
+
+Test: OrderHistoryTest
+
+3\. Assertion Errors (lower but still important)
+
+Usually functional logic or expectation mismatches.
+
+Tests: PaymentTest, PaymentRetryTest
+
+
+
+EXERCISE 2
+❗ Major Anomalies
+
+
+
+OutOfMemoryError spikes
+
+
+
+0 expected → 4 occurrences in one hour.
+
+This error type is not present in baseline at all → indicates a new critical failure (likely memory leak or runaway allocation in PaymentProcessor.java:156).
+
+
+
+
+
+
+
+⚠ Elevated TimeoutExceptions
+
+
+
+Baseline: 2–4 per hour
+
+Today: 3 in one hour → upper edge of normal, but combined with OOM spikes could indicate resource exhaustion.
+
+
+
+✔ ValidationExceptions
+
+
+
+Baseline: 5–8 per hour
+
+Today: 6 occurrences → within normal range.
+
+\\\\\\\\\\
+
+This is **a point anomaly**, not a contextual anomaly.
+
+Why?
+
+
+
+Baseline context: No OutOfMemoryError occurs at all in normal operation.
+
+Current logs: Multiple OutOfMemoryError events appear suddenly (4 occurrences).
+
+A point anomaly is something that is abnormal regardless of context—even a single OOM event would qualify because it’s not part of the normal distribution.
+
+\\\\\\\\\\
+
+1\. Root Cause of OutOfMemoryError (Critical Priority)
+2. Database Connectivity / TimeoutException Correlation
+
+3\. Spike Pattern / Traffic Changes
+
+4\. Validation Errors (Lower Priority)
+
+
+
+EXERCISE 3
+Most Probable Underlying System Cause
+
+Given failures in two ClaimFlow tests, the claim feature is likely partially broken or unstable—e.g., backend error or UI regression.
+
+The QuoteFlow failure is likely unrelated — more of a selector maintenance issue
+

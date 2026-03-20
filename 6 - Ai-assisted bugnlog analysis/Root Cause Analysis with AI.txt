@@ -1,0 +1,110 @@
+Root Cause Analysis with AI
+
+Exercise 1
+Missing Test Case:
+A password containing special characters on Mobile client with proper URL‑encoding validation.
+Example:
+TC‑LOGIN‑005 — Password with special characters requiring URL encoding
+Input: "P@ssw0rd!#"
+Expected: Successful login (200 OK)
+Covers: Mobile-specific encoding of ! and # during transmission.
+\\\\\\\
+High‑value test cases:
+1. Special‑char password test
+Login with each allowed special char (!@#$%^&*()) on Mobile.
+
+2. Mobile vs Web parity test
+Same special‑char passwords on both platforms → results must match.
+
+3. Encoding verification test
+Assert Mobile sends password without URL‑encoding.
+
+4. End‑to‑end byte‑match test
+Confirm server receives password exactly as entered.
+
+These four tests would prevent this regression.
+\\\\\\\\
+It’s primarily a test coverage gap, supported by a minor implementation issue.
+
+Test coverage gap:
+No tests validated special‑character passwords on Mobile, especially around encoding. This is exactly where the failure occurred.
+
+Implementation issue:
+Mobile v2.1.0 introduced a refactor that incorrectly URL‑encoded passwords—this is a client bug.
+
+Not a requirement gap:
+Requirements already allow special characters; encoding behavior should have been implied by “special characters allowed.”
+
+Verdict: Mostly test coverage gap, triggered by a client implementation regression.
+\\\\\\\\
+The specific test case that should have caught this:
+TC‑LOGIN‑SpecialChars‑Mobile
+Purpose: Verify Mobile app sends special‑character passwords correctly (no unintended URL‑encoding).
+Input: Username + password containing ! and # (e.g., P@ssw0rd!#).
+Expected: Successful authentication (200 OK).
+Platform: Mobile app only.
+
+Exercise 2
+Most likely root cause:
+A recent risk table update (2025.10.14-1) changed the Labrador risk factor (now 1.15), causing the pricing-service to compute $52 instead of the previously expected $45.
+
+🧩 Hypotheses (ranked by likelihood)
+
+High: Risk table update intentionally changed the premium → test expectation outdated.
+Medium: Pricing-service v3.8.0 introduced a regression in applying breedRiskFactor.
+Low: UI/BFF sending wrong breed/age/urgency parameters despite logs appearing correct.
+
+
+🔍 Validation steps
+
+Compare old vs new risk table values for Labrador to confirm expected premium change.
+Replay quote request manually via API with same parameters to confirm premium computation.
+Check test environment config to ensure it’s using the correct risk table version.
+
+
+🐞 What to include in the bug report
+
+Actual vs expected premium ($52 vs $45)
+Logs showing calculation path + risk table version
+Deployment history (pricing-service v3.8.0 + updated risk table)
+Test reference (PricingFlow.spec.ts:88)
+Clarify whether the expectation or the calculation is incorrect (likely expectation)
+
+
+Exercise 3
+
+1. Errors grouped by component
+
+UI / Playwright: Expected success message not visible.
+BFF (claims‑bff): Returned 202 accepted with state PENDING_EXTERNAL instead of success.
+Claims‑service: Marked claim as PENDING_EXTERNAL due to partner validation failure.
+Partner‑clinic‑api: Timeout calling /clinic/validateInvoice.
+Monitoring: Partner API latency massively degraded (p95 = 12s).
+
+
+2. Internal vs External root cause
+
+Primary root cause: External — partner clinic API timeouts (12s latency).
+Internal contributing factor: UI/test assumes synchronous success; system returns 202 for external dependency issues but UI flow does not handle this gracefully.
+
+
+3. Immediate mitigation
+For tests:
+
+Update test to accept PENDING_EXTERNAL responses or mock partner API to avoid real latency.
+Add retry/await for asynchronous claim finalization if applicable.
+
+For product:
+
+Introduce faster timeout + fallback for partner API.
+Display user‑friendly message for PENDING_EXTERNAL state (“Verification in progress”).
+Reduce coupling between claim submission success and partner validation.
+
+
+4. Monitoring / test improvements
+
+Add alert on partner API latency > 1s.
+Add monitoring for rate of PENDING_EXTERNAL decisions.
+Add contract test mocking partner API timeouts.
+Add UI test path for asynchronous/pending claim states.
+

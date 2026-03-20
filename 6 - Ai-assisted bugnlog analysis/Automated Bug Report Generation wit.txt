@@ -1,0 +1,155 @@
+Automated Bug Report Generation with AI
+EXERCISE 1
+
+BUG TITLE: Database Connection Pool Exhaustion Causing Service Failures
+ENVIRONMENT:
+
+Services affected: user-service, notification-service, reporting-service
+Database connection pool: HikariCP
+Pool size: 20 connections
+Timeout: 30 seconds
+Issue occurred: 2025-10-06 between 17:00:00 and 17:00:10
+
+STEPS TO REPRODUCE:
+
+Send multiple requests triggering UserService.getUserById().
+Cause long-running SQL queries on user_activity or user_sessions tables.
+Allow the system to operate under normal production load.
+Observe the system once all 20 connections become occupied.
+Attempt additional requests that require DB access.
+
+EXPECTED BEHAVIOR:
+
+Database connections should be released back to the HikariCP pool after query completion.
+Long-running queries should be monitored and terminated if they exceed thresholds.
+user-service should respond normally without connection timeouts.
+
+ACTUAL BEHAVIOR:
+
+All 20 pool connections are consumed and remain active for >5 minutes.
+New requests fail with SQLTimeoutException waiting for a connection.
+Monitoring flags a connection leak in UserActivityService.
+Errors propagate to multiple dependent services.
+
+ROOT CAUSE:
+Long-running SQL queries hold connections for extended periods (6–8 minutes), preventing their return to the pool. At least 15 connections remain open for more than 5 minutes. This leads to complete pool exhaustion and causes SQLTimeoutException in user-service. Monitoring reports a suspected connection leak in UserActivityService, aligning with the long-running queries. As a result, all affected services relying on the same pool begin failing.
+STACK TRACE:
+2025-10-06 17:00:00.789 ERROR [user-service]
+Failed to acquire database connection
+java.sql.SQLTimeoutException: Timeout waiting for connection from pool
+at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:197)
+at com.example.user.repository.UserRepository.findById(UserRepository.java:45)
+at com.example.user.service.UserService.getUserById(UserService.java:78)
+RequestID=req_abc123 UserID=12346 Timeout=30s PoolSize=20 ActiveConnections=20
+ADDITIONAL LOGS:
+2025-10-06 17:00:05.123 WARN [hikari-pool]
+Found 15 connections open for >5 minutes
+Active queries:
+
+Query 1: "SELECT * FROM user_activity WHERE created_at > ?" (runtime: 8m 23s)
+Query 2: "SELECT * FROM user_sessions WHERE..." (runtime: 6m 45s)
+
+2025-10-06 17:00:10.456 ERROR [monitoring]
+Connection leak suspected in UserActivityService
+Total errors: 45 in 5 minutes
+Services affected: user-service, notification-service, reporting-service
+
+////////
+Short Summary
+Symptoms: All DB connections exhausted, long-running queries (6–8 minutes), SQLTimeoutExceptions, suspected leaks, and widespread service failures.
+Root Cause: Long-running or leaked database connections in UserActivityService cause the HikariCP pool to become fully utilized, preventing new connections from being acquired and resulting in cascading failures across multiple services.
+///////
+Short answer:
+It’s a code bug, not an infrastructure issue.
+Evidence:
+
+Connections stay open 6–8 minutes, far longer than normal → indicates unclosed connections or inefficient queries in the application code.
+Monitoring explicitly reports: “Connection leak suspected in UserActivityService.”
+If it were infrastructure (DB down, network issue, etc.), you would see connection errors, not long-running queries consuming the pool.
+HikariCP pool is healthy — it’s just starved because code isn't returning connections.
+
+Conclusion:
+The infrastructure is functioning; the application code is leaking or blocking connections, causing pool exhaustion.
+///////
+Immediate Mitigation:
+
+Kill long-running DB queries.
+Restart affected services to release leaked connections.
+(If safe) temporarily increase pool size.
+
+Long‑Term Fix:
+
+Fix the connection leak in UserActivityService (ensure connections always close).
+Add indexes / optimize slow queries.
+Add strict query timeouts + Hikari leak detection.
+Validate pool sizing and run load tests.
+
+EXERCISE 2
+BUG TITLE: App Crashes When Applying Expired Coupon (iOS Only)
+ENVIRONMENT:
+
+Mobile app iOS version: 2.3.1
+OS: iOS 16
+Android: Not affected
+
+STEPS TO REPRODUCE:
+
+Open the checkout flow in the iOS app.
+Tap "Apply Coupon".
+Select a coupon that expired yesterday.
+App crashes immediately.
+Relaunching the app and repeating causes the same crash.
+
+EXPECTED BEHAVIOR:
+App should validate the coupon and show an error message if it is expired.
+ACTUAL BEHAVIOR:
+App crashes instantly when an expired coupon is selected.
+ROOT CAUSE (Likely):
+Null/undefined coupon data for expired coupons.
+Error indicates validUntil property is missing.
+STACK TRACE / CONSOLE:
+Cannot read property 'validUntil' of undefined
+
+EXERCISE 3
+1. What Happened (Bullet Points)
+
+UI submitted a claim → backend returned HTTP 202 Accepted with state=PENDING_EXTERNAL.
+Partner‑clinic API timed out after 10 seconds → claim moved to PENDING_EXTERNAL instead of completing.
+UI displayed the pending spinner (“Validating invoice…”) instead of the success message.
+Playwright test incorrectly expected immediate success (“Claim submitted successfully”).
+Monitoring confirms partner latency spikes, consistent with the timeout.
+
+
+2. Primary Cause
+External dependency failure (partner clinic API timeout).
+→ Test failed because of test expectation issue, not a product bug in this context.
+
+3. Bug Ticket
+Title:
+UI does not present a clear pending state message for 202/PENDING_EXTERNAL claim submissions
+Expected:
+When backend returns 202 Accepted with state=PENDING_EXTERNAL, the UI should show a clear pending-state message (e.g., “Your claim is being validated externally”) or another visible intermediate status indicator.
+Actual:
+UI only shows a spinner and no visible status text. Users receive no confirmation that the submission is in progress, and automated tests expecting success fail.
+Impact:
+
+End‑users may believe the claim submission is stuck.
+Automated tests for claim submission fail.
+Potential increase in customer support inquiries.
+
+Evidence:
+
+Logs: Partner API timeout → claim marked PENDING_EXTERNAL.
+BFF responded with 202 Accepted and state=PENDING_EXTERNAL.
+Playwright error: expected success message → element hidden.
+
+4. Fix to Test Expectation (Playwright Code Change)
+Replace this:
+await expect(page.locator("text=Claim submitted successfully")).toBeVisible();
+``
+With pending‑flow‑appropriate assertions:
+// Expect the async pending validation state
+await expect(page.getByText("Validating invoice...")).toBeVisible();
+
+// Ensure the success message is not shown yet
+await expect(page.getByText("Claim submitted successfully")).toBeHidden();

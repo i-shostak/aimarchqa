@@ -1,0 +1,86 @@
+1. Online Ticket Booking Availability
+
+ Verify that passengers can access the ticket booking page online.
+ Verify that train schedules, available seats, and fares are displayed.
+ Verify that required passenger details (name, route, date, etc.) can be entered.
+ Verify form validation for all mandatory fields.
+
+
+2. Booking Flow – Successful Path
+
+ Verify that passenger can select a train with available seats.
+ Verify that the system correctly calculates total fare.
+ Verify that payment options are displayed (e.g., card, wallet, etc.).
+ Verify successful payment processing (using mock or test payment gateway).
+ Verify that upon successful payment:
+  An electronic ticket (e-ticket) is generated.
+  The e-ticket includes all required travel details.
+  A unique booking reference is generated.
+  The booking reference format meets requirements (e.g., alphanumeric, unique).
+
+ Verify that the e-ticket is delivered to the user (e.g., email, PDF download).
+
+
+3. Booking Reference Validation
+
+ Verify booking reference uniqueness across all bookings.
+ Verify booking reference retrieval from system database/API.
+ Verify duplicate booking references are never generated.
+ Verify booking reference appears correctly on:
+  User’s booking page
+  Email confirmation
+  System logs (if applicable)
+
+
+4. Train Full / No Availability Handling
+
+ Verify that the system prevents booking when train capacity is reached.
+ Verify the correct error message is displayed (user-friendly, clear).
+ Verify the system does not allow proceeding to payment when train is full.
+ Verify the seat availability value correctly updates as bookings occur.
+ Verify concurrency handling:
+  Two users attempting to book the last seat → only one succeeds.
+  System handles simultaneous requests without inconsistencies.
+
+
+5. Payment Handling
+
+ Verify successful payment flow.
+ Verify failure scenarios:
+  Payment timeout
+  Card declined
+  Payment gateway error
+
+
+ Verify that no ticket is generated if payment fails.
+ Verify seat availability is not reduced when payment fails.
+
+
+6. Error Handling & Messaging
+
+ Verify clear error message when train is full.
+ Verify system error messages for invalid input or technical issues.
+ Verify no sensitive system details are exposed in error messages.
+
+
+7. API & Backend Validation (If Applicable)
+
+ Verify API endpoint for booking returns expected status codes.
+ Verify API returns appropriate error response when train is full.
+ Verify API returns booking reference after successful booking.
+ Verify idempotency for repeated user submissions (e.g., double‑clicking "Pay").
+
+
+8. Security & Data Integrity
+
+ Verify payment page uses HTTPS.
+ Verify PII data (passenger details) is stored securely.
+ Verify session timeout and proper session handling.
+ Verify no booking occurs if session expires before payment.
+
+
+9. Non-Functional Tests (High-Level)
+
+ Verify system performance under peak booking load.
+ Verify response time of seat availability API.
+ Verify scalability for large number of concurrent bookings.

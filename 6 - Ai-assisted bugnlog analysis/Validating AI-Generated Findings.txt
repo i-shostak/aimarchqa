@@ -1,0 +1,17 @@
+Validating AI-Generated Findings
+Exercise 1
+1. Total errors: 2 - ACCURATE
+2. Error type: Request timeout - ACCURATE
+3. Timeout value: 5000ms (5 seconds) - ACCURATE
+4. Affected endpoints: /api/users/profile, /api/users/settings - ACCURATE
+5. Connection pool size: 20 connections - HALLUCINATION - There is no information about the connections anywhere.
+6. Database query causing timeout: "SELECT * FROM users WHERE id = ?" - HALLUCINATION - There is no information about the query anywhere.
+7. Started: 15:30:12 - ACCURATE
+8. Duration: 3 seconds - ACCURATE
+9. Root cause: Database performance degradation - ACCURATE - maybe, but it's not certain
+10. Users affected: 47 - HALLUCINATION -There is no information about the number of users anywhere.
+
+Exercise 2
+real root cause: 14 22 15 - OutOfMemoryError
+order and notification services are affected as well
+nothing about warnings

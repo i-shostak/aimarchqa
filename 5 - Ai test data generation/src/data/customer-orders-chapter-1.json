@@ -1,0 +1,272 @@
+[
+  {
+    "orderId": "ORD001",
+    "customerName": "Alice Johnson",
+    "status": "Pending",
+    "totalAmount": 125.50,
+    "email": "alice.johnson@example.com",
+    "phoneNumber": "+0-000-000-0001",
+    "items": [
+      {
+        "name": "Notebook",
+        "quantity": 2,
+        "price": 25.00
+      },
+      {
+        "name": "Pen Set",
+        "quantity": 1,
+        "price": 10.50
+      },
+      {
+        "name": "Desk Lamp",
+        "quantity": 1,
+        "price": 65.00
+      }
+    ]
+  },
+  {
+    "orderId": "ORD002",
+    "customerName": "Bob Smith",
+    "status": "Shipped",
+    "totalAmount": 89.99,
+    "email": "bob.smith@example.com",
+    "phoneNumber": "+0-000-000-0002",
+    "items": [
+      {
+        "name": "Backpack",
+        "quantity": 1,
+        "price": 49.99
+      },
+      {
+        "name": "Water Bottle",
+        "quantity": 2,
+        "price": 20.00
+      }
+    ]
+  },
+  {
+    "orderId": "ORD003",
+    "customerName": "Charlie Brown",
+    "status": "Cancelled",
+    "totalAmount": 45.00,
+    "email": "charlie.brown@example.com",
+    "phoneNumber": "+0-000-000-0003",
+    "items": [
+      {
+        "name": "Sketchbook",
+        "quantity": 3,
+        "price": 15.00
+      }
+    ]
+  },
+  {
+    "orderId": "ORD004",
+    "customerName": "Diana Prince",
+    "status": "Pending",
+    "totalAmount": 299.99,
+    "email": "diana.prince@example.com",
+    "phoneNumber": "+0-000-000-0004",
+    "items": [
+      {
+        "name": "Tablet",
+        "quantity": 1,
+        "price": 299.99
+      }
+    ]
+  },
+  {
+    "orderId": "ORD005",
+    "customerName": "Edward Norton",
+    "status": "Shipped",
+    "totalAmount": 67.75,
+    "email": "edward.norton@example.com",
+    "phoneNumber": "+0-000-000-0005",
+    "items": [
+      {
+        "name": "Bluetooth Mouse",
+        "quantity": 1,
+        "price": 25.00
+      },
+      {
+        "name": "USB Cable",
+        "quantity": 5,
+        "price": 8.55
+      }
+    ]
+  },
+  {
+    "orderId": "ORD006",
+    "customerName": "Fiona Green",
+    "status": "Pending",
+    "totalAmount": 150.00,
+    "email": "fiona.green@example.com",
+    "phoneNumber": "+0-000-000-0006",
+    "items": [
+      {
+        "name": "Office Chair",
+        "quantity": 1,
+        "price": 150.00
+      }
+    ]
+  },
+  {
+    "orderId": "ORD007",
+    "customerName": "George Lucas",
+    "status": "Cancelled",
+    "totalAmount": 22.50,
+    "email": "george.lucas@example.com",
+    "phoneNumber": "+0-000-000-0007",
+    "items": [
+      {
+        "name": "USB Flash Drive",
+        "quantity": 3,
+        "price": 7.50
+      }
+    ]
+  },
+  {
+    "orderId": "ORD008",
+    "customerName": "Hannah Montana",
+    "status": "Shipped",
+    "totalAmount": 399.99,
+    "email": "hannah.montana@example.com",
+    "phoneNumber": "+0-000-000-0008",
+    "items": [
+      {
+        "name": "Wireless Headphones",
+        "quantity": 1,
+        "price": 199.99
+      },
+      {
+        "name": "Smart Watch",
+        "quantity": 1,
+        "price": 200.00
+      }
+    ]
+  },
+  {
+    "orderId": "ORD009",
+    "customerName": "Ian Fleming",
+    "status": "Pending",
+    "totalAmount": 78.25,
+    "email": "ian.fleming@example.com",
+    "phoneNumber": "+0-000-000-0009",
+    "items": [
+      {
+        "name": "Book Set",
+        "quantity": 1,
+        "price": 50.00
+      },
+      {
+        "name": "Reading Light",
+        "quantity": 1,
+        "price": 28.25
+      }
+    ]
+  },
+  {
+    "orderId": "ORD010",
+    "customerName": "Julia Roberts",
+    "status": "Shipped",
+    "totalAmount": 120.00,
+    "email": "julia.roberts@example.com",
+    "phoneNumber": "+0-000-000-0010",
+    "items": [
+      {
+        "name": "Coffee Maker",
+        "quantity": 1,
+        "price": 120.00
+      }
+    ]
+  },
+  {
+    "orderId": "ORD011",
+    "customerName": "Kevin Hart",
+    "status": "Cancelled",
+    "totalAmount": 55.99,
+    "email": "kevin.hart@example.com",
+    "phoneNumber": "+0-000-000-0011",
+    "items": [
+      {
+        "name": "Board Game",
+        "quantity": 2,
+        "price": 27.99
+      }
+    ]
+  },
+  {
+    "orderId": "ORD012",
+    "customerName": "Laura Palmer",
+    "status": "Pending",
+    "totalAmount": 200.50,
+    "email": "laura.palmer@example.com",
+    "phoneNumber": "+0-000-000-0012",
+    "items": [
+      {
+        "name": "Blender",
+        "quantity": 1,
+        "price": 100.50
+      },
+      {
+        "name": "Cookbook",
+        "quantity": 2,
+        "price": 50.00
+      }
+    ]
+  },
+  {
+    "orderId": "ORD013",
+    "customerName": "Michael Jordan",
+    "status": "Shipped",
+    "totalAmount": 89.99,
+    "email": "michael.jordan@example.com",
+    "phoneNumber": "+0-000-000-0013",
+    "items": [
+      {
+        "name": "Basketball",
+        "quantity": 1,
+        "price": 29.99
+      },
+      {
+        "name": "Sneakers",
+        "quantity": 1,
+        "price": 60.00
+      }
+    ]
+  },
+  {
+    "orderId": "ORD014",
+    "customerName": "Nancy Drew",
+    "status": "Pending",
+    "totalAmount": 34.75,
+    "email": "nancy.drew@example.com",
+    "phoneNumber": "+0-000-000-0014",
+    "items": [
+      {
+        "name": "Mystery Novel",
+        "quantity": 1,
+        "price": 14.75
+      },
+      {
+        "name": "Magnifying Glass",
+        "quantity": 2,
+        "price": 10.00
+      }
+    ]
+  },
+  {
+    "orderId": "ORD015",
+    "customerName": "Oliver Twist",
+    "status": "Cancelled",
+    "totalAmount": 15.00,
+    "email": "oliver.twist@example.com",
+    "phoneNumber": "+0-000-000-0015",
+    "items": [
+      {
+        "name": "Classic Novel",
+        "quantity": 1,
+        "price": 15.00
+      }
+    ]
+  }
+]

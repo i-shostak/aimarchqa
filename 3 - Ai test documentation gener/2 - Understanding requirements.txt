@@ -1,0 +1,82 @@
+!! AMBIGUOUS !!
+
+1. Transport & Page Security
+
+Verify login is accessible only over HTTPS.
+Check HSTS is enabled.
+No mixed-content warnings.
+
+2. Credential Handling
+
+Password is never shown, logged, or sent in URL.
+Incorrect username vs. incorrect password produce the same generic error.
+
+3. Brute Force Protection
+
+Multiple failed login attempts trigger rate limiting or temporary lockout.
+Account unlocks automatically after cooldown.
+
+4. Session Security
+
+Session ID is rotated after login.
+Session cookie has Secure, HttpOnly, and SameSite flags.
+Old session becomes invalid after logout.
+
+5. Input Validation
+
+Login rejects SQL injection-style input (e.g., "admin' OR '1'='1").
+Rejects script injection (XSS attempts).
+
+6. CSRF & Clickjacking
+
+Login POST is protected against CSRF (if applicable).
+Login page cannot be framed (X-Frame-Options or CSP).
+
+7. Error & Logging Behavior
+
+No sensitive data in logs.
+Failed/successful logins are logged generically.
+
+8. MFA (If Enabled)
+
+MFA prompt appears when required and cannot be bypassed.
+Incorrect MFA attempts are throttled.
+
+!! REFINED !!
+
+1. Successful login works normally
+
+Input: valid username/password
+Expected: login succeeds, no failed attempt logged.
+
+2. Each failed attempt is logged
+
+Input: invalid password (1–4 times)
+Expected: login fails, each attempt logged, account not locked.
+
+3. Account locks on 5th failed attempt
+
+Input: 5 invalid login attempts
+Expected: account locked for 15 minutes, 5th failure logged.
+
+4. Login blocked during lockout
+
+Input: correct credentials during lockout
+Expected: login rejected, lockout message shown, attempt logged (if required).
+
+5. Unlock after 15 minutes
+
+Input: attempt login at <15 min and ≥15 min
+Expected: still locked before 15 min; normal login allowed after.
+
+6. Failed attempts reset after successful login
+
+Expected: counter resets to 0 after successful authentication post‑unlock.
+
+7. Failed attempts from multiple devices count together
+
+Expected: total = 5 triggers lockout.
+
+8. Logging accuracy
+
+Expected: all failed attempts and lockout event recorded with correct timestamp.

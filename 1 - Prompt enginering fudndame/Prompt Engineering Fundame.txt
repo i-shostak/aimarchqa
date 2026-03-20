@@ -1,0 +1,20 @@
+Exercises: 
+Prompt Engineering Fundament:
+ Prompt Structure and Patterns:
+  1. You are a Senior SDET engineer. You need to test user profile API endpoint. 
+  The endpoint structure: 
+   username: string(minimum 8 characters, alphanumeric only), email: string (must be a valid email format), user_role: string( must be one of three values: "admin", "editor", or "viewer"), age: integer(between 18 and 9). 
+  Generate 5 test data in JSON format. Do not include any introductory text or code backticks.  
+  2. You are a Senior SDET engineer. We need to verify that price for different users is calculated correctly. Rules of calculation:
+      A 10% discount is applied if the cart total is over $100.
+      An additional 5% discount is applied if the user is a "Premium" member (this stacks with the first discount).
+      A $10 flat shipping fee is added to all orders under $50.
+      Shipping is free for orders $50 or more.
+     Scenarios we gonna check: 
+        Scenario A: A "Standard" user with a cart total of $120.
+        Scenario B: A "Premium" user with a cart total of $120.
+	Scenario C: A "Premium" user with a cart total of $40.
+     Output format should be: final price for each scenario, the reasoning. Show me every step of your thinking.
+  3. Context Contamination. Mistake: Influence on LLM response.
+     Correct prompt:
+     You are Python Senior Engineer. Perform a code review on the following function and identify any potential bugs, listing them by type and line number

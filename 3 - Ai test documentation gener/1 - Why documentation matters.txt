@@ -1,0 +1,101 @@
+!! TEST CASES !!
+Core Payment Method Tests
+
+Verify Visa, Mastercard, and PayPal appear as payment options.
+Test switching between payment methods.
+
+
+Successful Card Payments
+
+Valid Visa → payment succeeds → order confirmation displayed.
+Valid Mastercard → payment succeeds → order confirmation displayed.
+Email confirmation sent.
+Order appears in system with status PAID.
+
+
+Declined or Invalid Card Tests
+
+Declined card returns an error message; no order created.
+Invalid card number (Luhn fail) shows inline validation error.
+Expired card shows validation error.
+Invalid CVV length shows validation error.
+Payments with failed 3‑D Secure show decline message.
+
+
+PayPal Tests
+
+PayPal approval → return to site → order confirmation visible.
+PayPal cancellation → return to checkout → no order created.
+PayPal provider error → user sees error → no order created.
+
+
+Security & Processing Tests
+
+All payment traffic uses HTTPS; no mixed content.
+Backend receives only tokenized card data (no PAN/CVV).
+No sensitive card data stored or logged.
+Hosted card fields load from the correct PSP domain.
+
+
+Idempotency & Resiliency Tests
+
+Double-click Pay → only one payment and one order created.
+Browser refresh during payment → no duplicate orders/charges.
+Network timeout → user sees appropriate error; no partial charges.
+
+
+Order & Data Integrity
+
+Order created only after confirmed payment.
+Payment status and order status remain consistent in DB.
+Correct amounts, tax, and currency stored in order record.
+
+
+Accessibility & UX
+
+Error messages readable and clear.
+Inputs and payment buttons accessible via keyboard.
+Screen reader announces errors and field labels correctly.
+
+!! I think your scope of tests cases is not full. Add to this plan also test cases for PCI DSS, PSD2, HIPAA, GDPR !!
+
+PCI DSS Test Cases
+
+Verify PAN/CVV never reach backend; only tokens are processed.
+Ensure all traffic uses TLS 1.2+.
+Confirm no card data is stored in logs, DB, or caches.
+Check hosted payment fields load only from approved PSP domains.
+Validate role-based access (no unauthorized staff can view payment data).
+Verify audit logs track access to payment functions.
+Ensure temporary card data is cleared from DOM/memory.
+
+
+PSD2 / SCA Test Cases
+
+Validate 3DS challenge required for qualifying Visa/Mastercard payments.
+Test 3DS success, failure, timeout, frictionless, and forced challenge.
+Test SCA exemptions (low-value, trusted beneficiary).
+Confirm PayPal SCA prompts for EU users.
+Ensure failed SCA attempts do not create orders.
+
+
+HIPAA Test Cases (only if PHI exists in checkout context)
+
+Verify no PHI appears in payment logs or PSP requests.
+Confirm PHI is encrypted in transit (TLS).
+Ensure only authorized roles can view health-related data.
+Validate access to PHI is logged with audit trails.
+Test PHI deletion/anonymization according to retention policy.
+Ensure sensitive data is not cached in browser/session.
+
+
+GDPR Test Cases
+
+Verify user consent is required before tracking/analytics run.
+Test “Right to Access”: user can request and receive their stored data.
+Test “Right to Erasure”: user data can be deleted/anonymized.
+Confirm only required personal data is collected (data minimization).
+Ensure PII is encrypted at rest and in transit.
+Validate no tracking scripts run on payment pages before cookie consent.
+Confirm PII stored only in allowed geographic regions (EU if required).
+Verify breach detection and notification procedures exist.

@@ -1,0 +1,160 @@
+1. Successful Ticket Booking Flow
+Test Case 1: Book a ticket for a train with available seats
+Preconditions:
+
+Train has available seats
+User is logged in (if required by the system)
+
+Steps:
+
+Navigate to the online ticket booking page.
+Select a train with available seats.
+Enter passenger details.
+Proceed to payment.
+Complete payment successfully.
+
+Expected Results:
+
+Payment succeeds.
+System generates an electronic ticket.
+Ticket contains a unique booking reference.
+User sees a confirmation page and receives ticket email.
+
+
+2. Unique Booking Reference Validation
+Test Case 2: Verify booking reference uniqueness
+Steps:
+
+Perform two separate successful bookings for the same train or different trains.
+Compare the booking reference of both tickets.
+
+Expected Results:
+
+Each ticket must have a different, system‑generated unique booking reference.
+
+
+3. Full Train Booking Prevention
+Test Case 3: Attempt to book a ticket for a full train
+Preconditions:
+
+Train is fully booked (0 seats available)
+
+Steps:
+
+Open booking page and search for the full train.
+Select the train.
+Attempt to proceed with booking.
+
+Expected Results:
+
+Booking must not be allowed.
+System displays an error message:
+“This train is full. Booking cannot be completed.” (or system‑defined message)
+
+
+4. Race Condition Scenarios
+Test Case 4: Last seat—two users try to book simultaneously
+Preconditions:
+
+Train has only 1 seat left
+Two users try to book at the same time
+
+Steps:
+
+User A and User B select the last seat at the same moment.
+Both proceed to payment.
+
+Expected Results:
+
+Only one booking succeeds.
+The other user receives an error:
+“Train is full. Booking cannot be completed.”
+No duplicate seat allocation should occur.
+
+
+5. Payment Failure Handling
+Test Case 5: Payment fails
+Preconditions:
+
+Train has available seats
+
+Steps:
+
+Select a train with available seats.
+Enter passenger details.
+Proceed to payment.
+Force payment failure (mock failure, insufficient funds, or declined card scenario).
+
+Expected Results:
+
+No ticket is generated.
+No unique booking reference is assigned.
+Seat should not be reserved or permanently locked.
+User receives an error message about payment failure.
+
+
+6. Input Validation Cases
+Test Case 6: Missing required passenger info
+Steps:
+
+Select train.
+Leave mandatory passenger fields empty.
+Try to proceed.
+
+Expected Results:
+
+System displays validation errors.
+Booking cannot proceed.
+
+
+Test Case 7: Invalid passenger details
+Examples:
+
+Invalid name format
+Invalid document number
+
+Expected Results:
+
+Validation messages appear.
+Cannot proceed to payment.
+
+
+7. System Integrity & Ticket Generation
+Test Case 8: Confirm ticket contains required fields
+After successful booking, verify ticket includes:
+
+Passenger name
+Train details
+Travel date & time
+Seat or coach information
+Unique booking reference
+QR code or barcode (if applicable)
+
+Expected Result:
+
+All fields present and correctly formatted.
+
+
+8. Email Notification Verification
+Test Case 9: Email sent after successful booking
+Steps:
+
+Complete successful booking.
+Check registered email inbox.
+
+Expected Results:
+
+Email with e‑ticket is received.
+Booking reference matches system record.
+
+
+9. Security & Resilience Tests
+Test Case 10: Attempt to bypass full train check using API manipulation
+Steps:
+
+Use API tools or intercepted requests to modify booking payload for a full train.
+
+Expected Results:
+
+Backend blocks the booking.
+Error returned: train is full.

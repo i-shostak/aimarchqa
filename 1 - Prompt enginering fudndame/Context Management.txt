@@ -1,0 +1,30 @@
+**Context Management:**
+
+  **1.** You are a test data generator. Generate test-data in this format:
+    1. ONLY JSON output.  Do not include any introductory text or code backticks.
+
+   2. Array of three user objects
+
+   3. Each object must have the keys: username, email, and password.
+
+ **2.** <CONTEXT>
+
+    You need to verify that JSON data for user card is correct.
+     <RULES>
+    Rule 1: All 'international' shipping methods are only available to 'premium' user\_status.
+
+   Rule 2: 'guest' users have a maximum 'item\_count' of 5.
+
+    <DATA>
+
+   { "order\_id": "ORD-789", "user\_status": "guest", "item\_count": 1, "shipping\_method": "international" }
+
+   <OUTPUT>
+
+   Only the rule that failed, or "PASS" if all rules are met.
+
+ **3.** 
+
+  1. The system prompt will be destroyed
+
+  2. Summarization

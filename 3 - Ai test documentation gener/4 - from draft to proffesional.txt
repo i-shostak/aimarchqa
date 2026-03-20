@@ -1,0 +1,109 @@
+Test Checklist – Daily Light Scheduling Feature
+1. UI & Configuration
+
+ Verify the user can navigate to the scheduling screen from the main app.
+ Validate that schedule creation UI elements (time picker, days selector, action toggle ON/OFF) are present and functional.
+ Confirm that the user can create both on and off events.
+ Check that required fields are enforced (e.g., cannot save schedule without a time).
+ Ensure the schedule list displays all configured schedules clearly (time, action, repeat info).
+
+
+2. Schedule Creation
+
+ Validate schedule creation with:
+
+ Only ON event
+ Only OFF event
+ Paired ON/OFF events
+
+
+ Check boundary times (00:00, 23:59).
+ Validate overlapping schedules (should be prevented or handled gracefully).
+ Verify duplicate schedules cannot be created unless specified.
+
+
+3. Recurrence & Days Selection
+
+ Verify selecting individual days works correctly.
+ Test selecting multiple days, including all 7.
+ Confirm schedules repeat on correct days.
+ Validate behavior when switching between daily vs. selected‑day modes.
+
+
+4. Execution of Scheduled Events
+
+ Verify lights turn ON exactly at the scheduled ON time.
+ Verify lights turn OFF at scheduled OFF time.
+ Confirm timing precision (expected delay tolerance defined by product specs).
+ Validate execution when app is:
+
+ Running
+ In background
+ Force‑closed
+ Device restarted
+
+!!!ADD!!! Time & Clock Manipulation
+
+ USER MANUALLY CHANGE TIME IN SYSTEM CLOCKS:
+
+ Clock moved forward (e.g., +2 hours).
+ Clock moved backward (−2 hours).
+ Midnight rollover during manual time change.
+
+
+ DST forward (missing hour)
+ DST backward (duplicated hour)
+ Scheduled event near time-change boundary executes correctly.
+
+5. Conflict & Error Handling
+ !!!ADD!! OVERLAPPING SCHEDULES conflict resolution (ON vs OFF at same time).
+ Check how the system handles conflicting schedules (e.g., ON at 18:00 & OFF at 18:00).
+ Validate user-facing error messages for invalid schedules.
+ Verify schedule execution if device time has changed manually.
+ Check behavior when switching time zones.
+
+
+6. Device & Connectivity Behavior
+
+ Validate schedule works when:
+
+ Light device is offline at scheduled time
+ Internet is unavailable
+
+ Confirm execution after reconnection (does it skip or catch up?).
+ Validate behavior after the smart light firmware update.
+
+
+7. Editing & Deleting Schedules
+
+ Verify user can edit an existing schedule and changes apply correctly.
+ Validate deleting a schedule removes it immediately and stops execution.
+ Confirm editing does not create duplicates.
+
+
+8. Persistence & Sync
+
+ Verify schedules persist after app reinstall (if expected).
+ Validate schedules sync across multiple devices logged into the same account.
+ Confirm cloud/local storage matches expected architecture.
+
+
+9. Accessibility & Localization
+
+ Ensure screen is accessible (screen reader support, proper labels).
+ Validate time format (12h/24h) respects device settings.
+ Check localization for date/time and UI elements.
+
+
+10. Non‑Functional
+
+ Check performance (schedule creation < 1s, list load < 1s).
+ Validate schedule execution reliability over long periods (multi‑day soak test).
+ Verify battery impact on mobile device (background schedule handling).
+ Logging: verify appropriate logs are generated for schedule create/edit/delete/run.
+
+!!! 3 MISSING SCENARIOS: !!!
+INVALID TIME LIKE 25:00
+USER MANUALLY CHANGE TIME IN SYSTER CLOCKS
+OVERLAPPING SCHEDULES
+

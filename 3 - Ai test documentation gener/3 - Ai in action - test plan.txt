@@ -1,0 +1,157 @@
+Test Plan: Online Train Ticket Booking
+1. Introduction
+This test plan outlines the strategy and scope for validating the online train ticket booking functionality. The focus is to ensure passengers can successfully book train tickets, payments are processed correctly, electronic tickets are generated with a unique booking reference, and the system prevents bookings for full trains.
+
+2. Objectives
+
+Verify end‑to‑end booking functionality.
+Validate payment success and failure scenarios.
+Confirm generation of an electronic ticket with a unique booking reference.
+Ensure the system blocks bookings when the train is full and displays the correct error.
+Validate usability, performance, security, and reliability aspects where relevant.
+
+
+3. Scope
+In-Scope
+
+Train search and selection.
+Passenger details input.
+Payment processing flow (mocked + real gateway in staging).
+Ticket generation and email/SMS delivery.
+Validation of unique booking reference format and uniqueness.
+Error handling for full trains.
+API-level validation of booking endpoints.
+
+Out-of-Scope
+
+Infrastructure testing.
+Third‑party payment provider internal testing.
+Mobile app testing (if requirement is only web; otherwise specify both).
+
+
+4. Test Approach & Strategy
+4.1 Functional Testing
+
+UI Testing: Booking flow, validations, messages.
+API Testing: Ticket booking, seat availability, payment confirmation.
+Integration Testing: Booking system ↔ payment gateway ↔ ticket generation service.
+
+4.2 Non-Functional Testing
+
+Performance: Booking load tests during peak hours.
+Security: Validation of secure session handling, PCI compliance (if applicable).
+Usability: Clarity of error messages, ease of booking.
+
+4.3 Test Levels
+
+Unit Tests: Seat availability logic, ticket generation logic.
+Component Tests: Payment module fake gateway responses.
+End-to-End Tests: Complete booking flow including confirmation email.
+
+4.4 Test Environment
+
+Pre-production/staging environment with:
+
+Mock payment gateway for failure scenarios.
+Real payment gateway for success flows.
+Ability to preset trains with "full" status.
+Logging & monitoring tools enabled.
+
+
+
+
+5. Assumptions
+
+System can simulate a full train state.
+Unique booking reference format is predefined (e.g., alphanumeric 10 chars).
+Users are authenticated before booking (if required).
+Seat inventory updates in real-time.
+
+
+6. Risks
+
+Payment gateway latency or downtime may disrupt testing.
+Race conditions in seat allocation during peak load.
+Email/SMS delays may affect validation timelines.
+
+
+7. Test Cases
+7.1 Positive Test Cases
+
+| ID   | Test Scenario                                 | Expected Result                                 |
+|------|-----------------------------------------------|-------------------------------------------------|
+| TC01 | Search available trains                       | List of trains is displayed                     |
+| TC02 | Select a train with available seats           | Seat selection or passenger details page opens  |
+| TC03 | Enter valid passenger details                 | System accepts details                          |
+| TC04 | Successful payment with valid card            | Payment success page shown                      |
+| TC05 | Generate e-ticket after successful payment    | E-ticket generated with unique booking reference|
+| TC06 | Notify passenger after booking                | E-ticket delivered via email/SMS                |
+
+7.2 Negative Test Cases
+
+| ID   | Test Scenario                                 | Expected Result                                  |
+|------|-----------------------------------------------|--------------------------------------------------|
+| TC07 | Select a train that is full                   | Error: "Train is fully booked"                   |
+| TC08 | Payment declined by bank                      | No booking created; user informed                |
+| TC09 | Network failure during payment                | Booking fails gracefully; no ticket generated    |
+| TC10 | Attempt duplicate booking                     | Duplicate booking prevented (if business rule)   |
+| TC11 | Missing passenger details                     | Field-level validation errors displayed          |
+
+
+
+7.3 Edge/Boundary Test Cases
+
+| ID   | Scenario                                              | Expected Result                                    |
+|------|--------------------------------------------------------|---------------------------------------------------|
+| TC12 | Two users try to book the last seat simultaneously     | Only one booking succeeds; other receives error   |
+| TC13 | Exceed max passengers per booking                      | Error displayed; booking not allowed              |
+| TC14 | Stress test high-volume booking load                   | System remains responsive under load              |
+
+
+
+8. Unique Booking Reference Validation
+
+Must be unique for each booking.
+Validate using:
+
+API response verification.
+Database-level uniqueness check (in test environment).
+Collision tests (simulated high concurrency).
+
+
+9. Entry & Exit Criteria
+Entry Criteria
+
+Requirements frozen.
+Test environment ready.
+APIs stable.
+
+Exit Criteria
+
+All critical/blocker defects resolved.
+Regression tests passed.
+Ticket generation and payment validated end‑to‑end.
+
+
+10. Deliverables
+
+Test plan
+Test cases & checklists
+Automation scripts (API + UI)
+Test execution reports
+Defect logs
+
+
+11. Automation Strategy
+
+Automate:
+
+Seat availability API.
+Payment success/failure flow (mocked).
+Booking creation & reference verification.
+Full train scenarios.
+
+Do not automate initially:
+
+Email/SMS delivery (validate via API logs or stubs).
+Complex UI flows requiring CAPTCHA-style input.
