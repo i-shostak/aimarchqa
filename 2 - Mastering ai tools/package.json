@@ -1,0 +1,21 @@
+{
+  "name": "typescript-console-app",
+  "version": "1.0.0",
+  "description": "A simple TypeScript console application",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "jest"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^20.0.0",
+    "jest": "^30.2.0",
+    "ts-jest": "^29.4.6",
+    "typescript": "^5.0.0"
+  },
+  "jest": {
+    "preset": "ts-jest"
+  }
+}
